@@ -1,0 +1,62 @@
+package sownd;
+import java.util.Scanner;
+
+public class Codealpha {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n;
+        System.out.print("Enter number of students: ");
+        n = sc.nextInt();
+
+        String[] names = new String[n];
+        int[] marks = new int[n];
+
+        // Input student details
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for Student " + (i + 1));
+
+            System.out.print("Enter Name: ");
+            names[i] = sc.next();
+
+            System.out.print("Enter Marks: ");
+            marks[i] = sc.nextInt();
+        }
+
+        int total = 0;
+        int highest = marks[0];
+        int lowest = marks[0];
+        String highName = names[0];
+        String lowName = names[0];
+
+        // Calculate total, highest, lowest
+        for (int i = 0; i < n; i++) {
+            total += marks[i];
+
+            if (marks[i] > highest) {
+                highest = marks[i];
+                highName = names[i];
+            }
+
+            if (marks[i] < lowest) {
+                lowest = marks[i];
+                lowName = names[i];
+            }
+        }
+
+        double average = (double) total / n;
+
+        // Display report
+        System.out.println("\n===== Student Report =====");
+        for (int i = 0; i < n; i++) {
+            System.out.println(names[i] + " : " + marks[i]);
+        }
+
+        System.out.println("\nAverage Marks = " + average);
+        System.out.println("Highest Marks = " + highest + " (" + highName + ")");
+        System.out.println("Lowest Marks = " + lowest + " (" + lowName + ")");
+
+        sc.close();
+    }
+}
